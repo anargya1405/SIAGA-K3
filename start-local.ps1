@@ -2,7 +2,7 @@
 Set-Location -LiteralPath $PSScriptRoot
 $phpExecutable = (Get-Command php -ErrorAction SilentlyContinue).Source
 if (-not $phpExecutable) {
-    foreach ($candidate in @('D:/xampp/php/php.exe', 'C:/xampp/php/php.exe')) {
+    foreach ($candidate in @("$env:USERPROFILE\.tools\php\php.exe", 'D:/xampp/php/php.exe', 'C:/xampp/php/php.exe')) {
         if (Test-Path -LiteralPath $candidate) { $phpExecutable = $candidate; break }
     }
 }

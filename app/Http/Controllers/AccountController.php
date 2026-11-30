@@ -11,12 +11,43 @@ class AccountController extends Controller {
 
  private function audit($action,$detail){DB::table('audit_logs')->insert(['user_id'=>auth()->id(),'action'=>$action,'detail'=>$detail,'created_at'=>now(),'updated_at'=>now()]);}
 
+ public function store(Request $request) {
+  abort_unless(auth()->user()->role==='hse',403);
+  $request->merge(['email'=>mb_strtolower(trim((string)$request->input('email')))]);
+  $data=$request->validate([
+   'name'=>'required|string|max:100',
+   'email'=>'required|email|max:255|unique:users,email',
+   'role'=>['required',Rule::in(array_keys(self::ROLES))],
+   'area'=>['nullable',Rule::in(config('k3.areas'))],
+   'password'=>['required',Password::min(8)],
+  ],[
+   'email.unique'=>'Email sudah terdaftar untuk pengguna lain.',
+   'role.in'=>'Pilih peran yang tersedia.',
+   'password.min'=>'Kata sandi minimal 8 karakter.',
+  ]);
+  if($data['role']==='head'&&empty($data['area'])){
+   return back()->withErrors(['area'=>'Head Area wajib memiliki area kerja.'])->withInput();
+  }
+  $user=DB::transaction(function()use($data){
+   $user=new User;
+   $user->name=$data['name'];
+   $user->email=$data['email'];
+   $user->password=$data['password'];
+   $user->role=$data['role'];
+   $user->area=$data['area']?:null;
+   $user->save();
+   $this->audit('Pembuatan akun','Akun '.$user->email.' ('.$user->role.') dibuat oleh administrator HSE');
+   return $user;
+  });
+  return redirect('/accounts')->with('success','Akun '.$user->name.' ('.$user->email.') berhasil dibuat.');
+ }
+
  public function register(Request $request) {
   $request->merge(['email'=>mb_strtolower(trim((string)$request->input('email')))]);
   $data=$request->validate(['name'=>'required|string|max:100','email'=>'required|email|max:255|unique:users,email','area'=>['required',Rule::in(config('k3.areas'))],'role'=>['required',Rule::in(array_keys(self::SELF_ROLES))],'password'=>['required','confirmed',Password::min(8)]],['password.confirmed'=>'Konfirmasi kata sandi belum cocok.','email.unique'=>'Email sudah terdaftar. Silakan masuk.','role.in'=>'Pilih peran yang tersedia.']);
   $user=DB::transaction(function()use($data){$user=new User;$user->name=$data['name'];$user->email=$data['email'];$user->password=$data['password'];$user->area=$data['area'];$user->role=$data['role'];$user->save();DB::table('audit_logs')->insert(['user_id'=>$user->id,'action'=>'Akun baru','detail'=>'Akun '.$user->email.' terdaftar sebagai '.$user->role,'created_at'=>now(),'updated_at'=>now()]);return $user;});
   Auth::login($user);$request->session()->regenerate();
-  return redirect('/dashboard')->with('success','Akun berhasil dibuat. Selamat datang di SMART K3, '.$user->name.'.');
+  return redirect('/dashboard')->with('success','Akun berhasil dibuat. Selamat datang di SIAGA K3, '.$user->name.'.');
  }
  /** Akun lama yang masih berstatus menunggu diaktifkan sebagai inspektor saat dibuka. */
  public function waiting() {

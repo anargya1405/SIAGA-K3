@@ -4,7 +4,7 @@ cd /d "%~dp0"
 set "K3_PHP=php"
 where php >nul 2>nul
 if errorlevel 1 (
- if exist "C:\xampp\php\php.exe" (set "K3_PHP=C:\xampp\php\php.exe") else if exist "D:\xampp\php\php.exe" (set "K3_PHP=D:\xampp\php\php.exe") else (
+ if exist "%USERPROFILE%\.tools\php\php.exe" (set "K3_PHP=%USERPROFILE%\.tools\php\php.exe") else if exist "C:\xampp\php\php.exe" (set "K3_PHP=C:\xampp\php\php.exe") else if exist "D:\xampp\php\php.exe" (set "K3_PHP=D:\xampp\php\php.exe") else (
   echo PHP tidak ditemukan. Pasang XAMPP terlebih dahulu.
   pause & exit /b 1
  )

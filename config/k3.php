@@ -1,15 +1,142 @@
 <?php
 return [
- 'modules'=>['inspections'=>'Inspeksi rutin','schedule'=>'Jadwal inspeksi','reports'=>'Safety report','incidents'=>'Riwayat kecelakaan','documents'=>'Dokumen & SOP'],
- 'areas'=>['Produksi A','Produksi B','Gudang','Kantor','Utility'],
- 'types'=>['APAR','APAB','Hidran','Safety Cabinet','Emergency Exit','Kotak P3K','Ruang P3K'],
- 'categories'=>['inspections'=>['Sesuai','Tidak sesuai'],'schedule'=>['Inspeksi bulanan','Inspeksi khusus'],'reports'=>['Unsafe condition','Unsafe action'],'incidents'=>['Nearmiss','FAC','RWC','LTA','Fatality'],'documents'=>['Kebijakan','SOP','Instruksi kerja','Formulir']],
+ 'modules'=>[
+     'inspections'=>'Inspeksi rutin',
+     'schedule'=>'Jadwal inspeksi',
+     'reports'=>'Safety report',
+     'incidents'=>'Riwayat kecelakaan',
+     'documents'=>'Dokumen & SOP'
+ ],
+ 'areas'=>[
+     'Manufaktur',
+     'Area Luar',
+     'Area Dalam',
+     'Lantai 1',
+     'Lantai 2',
+     'Pos Security',
+     'Warehouse',
+     'Area Transit',
+     'Umum'
+ ],
+ 'types'=>[
+     'APAR & APAB',
+     'Hidran',
+     'Emergency Exit',
+     'Emergency Response Cabinet',
+     'Kotak P3K',
+     'Eye Wash',
+     'Ruang P3K',
+     'Safety Shower',
+     'APAR',
+     'APAB'
+ ],
+ 'categories'=>[
+     'inspections'=>['Sesuai','Tidak sesuai'],
+     'schedule'=>['Inspeksi bulanan','Inspeksi khusus'],
+     'reports'=>['Unsafe condition','Unsafe action'],
+     'incidents'=>['Fatality','LTA (Lost Time Accident)','RWC (Restricted Work Case)','FAC (First Aid Case)','Nearmiss'],
+     'documents'=>['Kebijakan','SOP','Instruksi kerja','Formulir']
+ ],
  'checklists'=>[
- 'APAR'=>['Identitas dan label terbaca','Akses tidak terhalang','Segel dan pin tersedia','Kondisi tabung dan selang baik','Indikator tekanan diperiksa'],
- 'APAB'=>['Identitas terbaca','Roda dan pegangan baik','Selang dan nozzle baik','Segel tersedia','Indikator tekanan diperiksa'],
- 'Hidran'=>['Akses bebas hambatan','Selang tersedia dan baik','Nozzle tersedia','Valve dalam kondisi baik','Box dan penanda baik'],
- 'Safety Cabinet'=>['Akses bebas hambatan','Daftar isi tersedia','Peralatan lengkap','Peralatan tidak rusak'],
- 'Emergency Exit'=>['Jalur bebas hambatan','Pintu dapat dibuka','Penanda terlihat','Penerangan diperiksa'],
- 'Kotak P3K'=>['Kotak bersih dan mudah dijangkau','Daftar isi tersedia','Jumlah persediaan diperiksa','Tanggal kedaluwarsa diperiksa'],
- 'Ruang P3K'=>['Ruangan bersih','Akses mudah','Fasilitas diperiksa','Persediaan diperiksa']],
+     'APAR & APAB'=>[
+         'Unit bersih',
+         'Unit tidak berkarat dan tidak penyok',
+         'Terdapat penanda',
+         'Akses tidak terhalang',
+         'Pin dan segel tersedia',
+         'Tekanan baik',
+         'Handle baik',
+         'Terdapat label yang jelas',
+         'Selang dan nozzle baik',
+         'Isi dan berat',
+         'Informasi kadaluwarsa',
+         'Terdapat petunjuk penggunaan',
+         'Terdapat nomor darurat'
+     ],
+     'APAR'=>[
+         'Unit bersih',
+         'Unit tidak berkarat dan tidak penyok',
+         'Terdapat penanda',
+         'Akses tidak terhalang',
+         'Pin dan segel tersedia',
+         'Tekanan baik',
+         'Handle baik',
+         'Terdapat label yang jelas',
+         'Selang dan nozzle baik',
+         'Isi dan berat',
+         'Informasi kadaluwarsa',
+         'Terdapat petunjuk penggunaan',
+         'Terdapat nomor darurat'
+     ],
+     'APAB'=>[
+         'Unit bersih',
+         'Unit tidak berkarat dan tidak penyok',
+         'Terdapat penanda',
+         'Akses tidak terhalang',
+         'Pin dan segel tersedia',
+         'Tekanan baik',
+         'Handle baik',
+         'Terdapat label yang jelas',
+         'Selang dan nozzle baik',
+         'Isi dan berat',
+         'Informasi kadaluwarsa',
+         'Terdapat petunjuk penggunaan',
+         'Terdapat nomor darurat'
+     ],
+     'Hidran'=>[
+         'Unit bersih',
+         'Unit tidak berkarat',
+         'Terdapat penanda',
+         'Akses tidak terhalang',
+         'Fire hose baik',
+         'Nozzle baik',
+         'Coupling baik',
+         'Hidran valve baik',
+         'Hidran key baik',
+         'Pancaran air baik',
+         'Tekanan baik',
+         'Terdapat nomor darurat'
+     ],
+     'Emergency Exit'=>[
+         'Handle pintu baik',
+         'Pintu mudah dibuka',
+         'Akses tidak terhalang dari dalam dan luar'
+     ],
+     'Kotak P3K'=>[
+         'Unit bersih',
+         'Terdapat list obat',
+         'Terdapat sign P3K'
+     ],
+     'Emergency Response Cabinet'=>[
+         'Baju anti api',
+         'Senter',
+         'Oksigen',
+         'Sepatu',
+         'Kapak',
+         'Helm',
+         'Sarung tangan'
+     ],
+     'Ruang P3K'=>[
+         'Terdapat tabung oksigen',
+         'Kondisi tabung oksigen'
+     ],
+     'Eye Wash'=>[
+         'Tidak bocor',
+         'Akses tidak terhalang',
+         'Terdapat penutup pencuci mata',
+         'Air mengalir menyiram mata',
+         'Aliran hidup saat katup dilepas',
+         'Terdapat penanda',
+         'Drainase baik'
+     ],
+     'Safety Shower'=>[
+         'Tidak bocor',
+         'Akses tidak terhalang',
+         'Terdapat penutup pencuci mata',
+         'Air mengalir menyiram mata',
+         'Aliran hidup saat katup dilepas',
+         'Terdapat penanda',
+         'Drainase baik'
+     ]
+ ]
 ];
